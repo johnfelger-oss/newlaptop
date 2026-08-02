@@ -1,0 +1,5 @@
+Set-StrictMode -Version Latest
+function Get-AOCOllamaPath { <# Locates the Ollama executable. #> [CmdletBinding()]param()$command=Get-Command ollama -ErrorAction SilentlyContinue;if($command){return $command.Source};foreach($path in "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe","$env:ProgramFiles\Ollama\ollama.exe"){if(Test-Path $path){return $path}} }
+function Test-AOCOllama { <# Tests the Ollama REST API. #> [CmdletBinding()]param([string]$Api='http://127.0.0.1:11434')try{Invoke-RestMethod "$Api/api/tags" -TimeoutSec 2|Out-Null;$true}catch{$false} }
+function Start-AOCOllama { <# Starts Ollama and waits for API readiness. #> [CmdletBinding()]param([string]$Api='http://127.0.0.1:11434')if(Test-AOCOllama $Api){return $true};$exe=Get-AOCOllamaPath;if(!$exe){Write-AOCLog 'Ollama was not found.' Warning;return $false};Start-Process $exe -ArgumentList serve -WindowStyle Hidden;foreach($i in 1..20){Write-Progress -Activity 'Starting Ollama' -PercentComplete ($i*5);Start-Sleep -Milliseconds 300;if(Test-AOCOllama $Api){Write-Progress -Activity 'Starting Ollama' -Completed;return $true}};return $false }
+Export-ModuleMember -Function *-AOC*

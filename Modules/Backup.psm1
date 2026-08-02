@@ -1,0 +1,3 @@
+Set-StrictMode -Version Latest
+function New-AOCBackup { <# Copies all application data into a timestamped folder. #> [CmdletBinding()]param([Parameter(Mandatory)][string]$Root)$destination=Join-Path $Root ('Backups\'+(Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'));New-Item $destination -ItemType Directory -Force|Out-Null;foreach($name in 'Characters','Lorebooks','Prompts','Memory','Config','Logs'){if(Test-Path "$Root\$name"){Copy-Item "$Root\$name" $destination -Recurse -Force}};Write-AOCLog "Backup created: $destination";Write-Host "✔ Backup created: $destination" -ForegroundColor Green;return $destination }
+Export-ModuleMember -Function New-AOCBackup

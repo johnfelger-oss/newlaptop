@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AIOC.Automation/AIOC.Automation.csproj" />
+    <Project Path="src/AIOC.CharacterForge/AIOC.CharacterForge.csproj" />
+    <Project Path="src/AIOC.Common/AIOC.Common.csproj" />
+    <Project Path="src/AIOC.Core/AIOC.Core.csproj" />
+    <Project Path="src/AIOC.Diagnostics/AIOC.Diagnostics.csproj" />
+    <Project Path="src/AIOC.GPU/AIOC.GPU.csproj" />
+    <Project Path="src/AIOC.Models/AIOC.Models.csproj" />
+    <Project Path="src/AIOC.Services/AIOC.Services.csproj" />
+    <Project Path="src/AIOC.Tests/AIOC.Tests.csproj" />
+  </Folder>
+</Solution>

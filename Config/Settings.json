@@ -1,0 +1,11 @@
+{
+  "Version": "1.0.0",
+  "Author": "AI Operations Center",
+  "GitHub": "https://github.com/your-account/ai-operations-center",
+  "OllamaApi": "http://127.0.0.1:11434",
+  "OpenWebUIUrl": "http://127.0.0.1:3000",
+  "SillyTavernUrl": "http://127.0.0.1:8000",
+  "SillyTavernPath": "",
+  "OpenWebUICommand": "",
+  "Theme": "Cyan"
+}

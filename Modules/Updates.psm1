@@ -1,0 +1,3 @@
+Set-StrictMode -Version Latest
+function Invoke-AOCUpdate { <# Updates Ollama and all installed models. #> [CmdletBinding()]param([Parameter(Mandatory)][string]$Root)Write-Host 'Updating AI components...' -ForegroundColor Cyan;try{if(Get-Command winget -ErrorAction SilentlyContinue){&winget upgrade --id Ollama.Ollama --accept-source-agreements --accept-package-agreements}}catch{Write-AOCLog $_.Exception.Message Warning};try{if(Get-AOCOllamaPath){Update-AOCModels}}catch{Write-AOCLog $_.Exception.Message Warning};Write-Host '✔ Update pass complete.' -ForegroundColor Green }
+Export-ModuleMember -Function Invoke-AOCUpdate
